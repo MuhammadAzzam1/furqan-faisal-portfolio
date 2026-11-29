@@ -1,0 +1,9 @@
+.venv/
+autoenv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env*
+*.db
+data/
+agent-demo/

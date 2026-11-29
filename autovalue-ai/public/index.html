@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101916" />
+    <meta name="description" content="Get an indicative estimate for a used car in Pakistan with AutoValue AI." />
+    <title>AutoValue AI — Know what your car is worth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AutoValue AI home"><span class="brand-mark">A</span><span>AutoValue <b>AI</b></span></a>
+      <div class="topbar-right"><span class="status-dot"></span><span>Pakistan used-car market</span></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> A smarter starting point for your next deal</p>
+          <h1>Know what your<br /><em>car is worth.</em></h1>
+          <p class="hero-description">Get a quick, data-informed price estimate for a used car in Pakistan. Add the details and let the model do the maths.</p>
+          <div class="trust-note"><span class="sparkle">✳</span><span>AI-powered estimate <i>·</i> Prices in Pakistani rupees</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="car-icon"><svg viewBox="0 0 360 150" fill="none"><path d="M39 90 57 55c5-10 13-16 25-19l58-13c11-3 20-1 28 7l39 39 70 12c14 2 23 12 24 26l2 21h-35a30 30 0 0 0-58 0H127a30 30 0 0 0-58 0H34l2-23c1-7 2-11 3-15Z" fill="url(#paint0)" stroke="#94DFC4" stroke-width="3"/><path d="m73 55 65-15c7-2 12-1 17 4l31 31H63l10-20Z" fill="#244237" stroke="#94DFC4" stroke-width="2"/><path d="M197 81h87" stroke="#94DFC4" stroke-width="2"/><circle cx="98" cy="128" r="21" fill="#101916" stroke="#94DFC4" stroke-width="4"/><circle cx="98" cy="128" r="8" fill="#94DFC4"/><circle cx="238" cy="128" r="21" fill="#101916" stroke="#94DFC4" stroke-width="4"/><circle cx="238" cy="128" r="8" fill="#94DFC4"/><path d="m39 99 22 2m233 7h22" stroke="#E9BB76" stroke-width="4" stroke-linecap="round"/><defs><linearGradient id="paint0" x1="170" y1="23" x2="170" y2="128" gradientUnits="userSpaceOnUse"><stop stop-color="#345D4D"/><stop offset="1" stop-color="#183228"/></linearGradient></defs></svg></div>
+          <div class="floating-price"><span>MARKET ESTIMATE</span><strong>PKR <i>••••••</i></strong><small>Let’s find your range</small></div>
+          <div class="hero-orbit-label">VALUE, WITH<br />MORE CLARITY</div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Car price estimator">
+        <div class="form-card">
+          <div class="section-heading"><div><span class="step">01 / VEHICLE DETAILS</span><h2>Tell us about the car</h2></div><span class="required-note">All fields marked * are required</span></div>
+          <form id="estimate-form">
+            <div class="form-grid">
+              <label>Make <span>*</span><input name="brand" required maxlength="80" placeholder="e.g. Toyota" value="Toyota" /></label>
+              <label>Model <span>*</span><input name="model" required maxlength="120" placeholder="e.g. Corolla" value="Corolla" /></label>
+              <label>Year <span>*</span><input name="year" type="number" required min="1950" max="2026" value="2020" /></label>
+              <label>Body type <span>*</span><input name="body_type" required maxlength="80" placeholder="e.g. Sedan" value="Sedan" /></label>
+              <label>City <span>*</span><input name="city" required maxlength="80" placeholder="e.g. Lahore" value="Lahore" /></label>
+              <label>Mileage (km) <span>*</span><input name="mileage_km" type="number" required min="0" max="1000000" value="50000" /></label>
+              <label>Engine size (cc) <span>*</span><input name="engine_value" type="number" required min="1" max="10000" value="1800" /></label>
+              <label>Fuel type <span>*</span><input name="fuel" required maxlength="40" placeholder="e.g. Petrol" value="Petrol" /></label>
+              <label>Transmission <span>*</span><select name="transmission" required><option>Automatic</option><option>Manual</option></select></label>
+              <label>Assembly <span>*</span><select name="assembly" required><option>Local</option><option>Imported</option></select></label>
+              <label>Colour<input name="color" maxlength="80" value="Unknown" /></label>
+              <label>Notable features<input name="feature_count" type="number" min="0" max="100" value="0" /></label>
+            </div>
+            <div class="form-footer"><p><span class="lock-icon">✳</span> Your car details are used only to create this estimate.</p><button id="submit-button" type="submit">Estimate my car <span aria-hidden="true">↗</span></button></div>
+            <p id="form-error" class="form-message error" role="alert" hidden></p>
+          </form>
+        </div>
+
+        <aside class="result-card" id="result-card" aria-live="polite">
+          <div class="result-head"><span class="step">02 / YOUR ESTIMATE</span><span class="result-badge">AI ESTIMATE</span></div>
+          <div class="result-empty" id="result-empty"><div class="result-icon">↗</div><h2>Your estimate<br />will appear here.</h2><p>Complete the vehicle details to see an estimated price range.</p><div class="result-lines"><span></span><span></span><span></span></div></div>
+          <div class="result-value" id="result-value" hidden><p>ESTIMATED LISTING PRICE</p><strong id="price-main"></strong><div class="range"><div><span>LOWER RANGE</span><b id="price-low"></b></div><span class="range-line"><i></i></span><div class="align-right"><span>UPPER RANGE</span><b id="price-high"></b></div></div><p class="result-disclaimer" id="price-note"></p></div>
+          <div class="result-foot"><span>MODEL ACCURACY</span><b>10.2% V1 MAPE</b></div>
+        </aside>
+      </section>
+
+      <section class="bottom-note"><span class="note-star">✳</span><p><b>A useful guide, not a final verdict.</b> This indicative estimate is based on historical car listing data. Actual prices can vary with condition, documentation, demand and negotiation.</p></section>
+    </main>
+    <footer><a class="brand" href="#top"><span class="brand-mark">A</span><span>AutoValue <b>AI</b></span></a><span>Built by <b>M. Azzam Sharif</b></span><span>Made for more confident car decisions.</span></footer>
+  </body>
+</html>
