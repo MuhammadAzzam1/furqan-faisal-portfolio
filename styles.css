@@ -239,3 +239,24 @@ nav a:hover { color: white; background: rgba(255,255,255,.08); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }.hero-line { transform: none; }
 }
+
+.project-autovalue { background: linear-gradient(130deg, #081d1a, #0e4338 58%, #5d7954); color: #eff7ef; text-decoration: none; }
+.project-autovalue:focus-visible { outline: 3px solid #c8ff61; outline-offset: 5px; }
+.project-autovalue .project-tags span { border-color: rgba(200,255,97,.26); background: rgba(200,255,97,.07); }
+.autovalue-visual { display: grid; place-items: center; padding: clamp(18px, 4vw, 52px); background: radial-gradient(ellipse at 70% 20%, #38705a 0, #18392e 39%, #0c201a 100%); }
+.auto-window { width: 100%; max-width: 580px; padding: clamp(18px, 3vw, 30px); border: 1px solid rgba(200,255,97,.28); border-radius: 18px; background: rgba(9,18,15,.88); box-shadow: 0 28px 70px rgba(0,0,0,.4); transform: rotate(-2deg); }
+.auto-window-head { display: flex; align-items: center; gap: 9px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.auto-window-head b { font: 600 14px Manrope,sans-serif; }
+.auto-window-head small { margin-left: auto; color: rgba(255,255,255,.48); font: 8px "DM Mono",monospace; letter-spacing: .08em; }
+.auto-dots { display: flex; gap: 4px; }
+.auto-dots i { width: 5px; height: 5px; border-radius: 50%; background: #c8ff61; opacity: .8; }
+.auto-section-label { margin: 19px 0 10px; color: rgba(255,255,255,.48); font: 8px "DM Mono",monospace; letter-spacing: .1em; }
+.auto-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.auto-fields div { padding: 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; background: rgba(255,255,255,.035); }
+.auto-fields small,.auto-estimate small { display: block; color: rgba(255,255,255,.48); font: 7px "DM Mono",monospace; letter-spacing: .08em; }
+.auto-fields b { display: block; margin-top: 7px; color: #f1f4ed; font: 500 12px Manrope,sans-serif; }
+.auto-estimate { margin-top: 10px; padding: 15px; border: 1px solid rgba(200,255,97,.2); border-radius: 9px; background: linear-gradient(105deg,rgba(200,255,97,.11),rgba(200,255,97,.025)); }
+.auto-estimate strong { display: block; margin: 8px 0 5px; color: #c8ff61; font: 600 18px Manrope,sans-serif; letter-spacing: -.04em; }
+.auto-estimate span { color: rgba(255,255,255,.55); font: 9px "DM Mono",monospace; }
+.auto-window-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; color: rgba(255,255,255,.45); font: 8px "DM Mono",monospace; }
+@media (max-width: 600px) { .auto-window { padding: 15px; transform: none; }.auto-window-head small { font-size: 6px; }.auto-estimate strong { font-size: 15px; } }

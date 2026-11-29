@@ -103,6 +103,7 @@ const portfolioLinks = {
   food: { label: 'Open Food Mood', url: 'https://food-mood-frontend-theta.vercel.app/' },
   velora: { label: 'Open Velora Assist', url: 'https://velora-assist-ai-agent.vercel.app/' },
   fleet: { label: 'Open FleetFix AI', url: 'https://fleetfix-ai-rag-support.vercel.app/' },
+  auto: { label: 'Open AutoValue AI', url: '/autovalue-ai' },
   email: { label: 'Send an email', url: 'mailto:azzamsharif209@gmail.com' },
   fiverr: { label: 'Contact on Fiverr', url: fiverrUrl }
 };
@@ -110,8 +111,8 @@ const portfolioLinks = {
 const agentKnowledge = {
   projects: {
     patterns: ['projects', 'project', 'portfolio', 'work samples', 'kya banaya', 'kia banaya', 'kaam dikhao', 'your work'],
-    text: 'M.azzam has built three deployed AI systems: Food Mood, an AI-assisted ordering platform; Velora Assist, a tool-grounded commerce support agent; and FleetFix AI, a RAG technical-support portal.',
-    links: [portfolioLinks.food, portfolioLinks.velora, portfolioLinks.fleet]
+    text: 'M.azzam has built four AI systems: Food Mood, an AI-assisted ordering platform; Velora Assist, a tool-grounded commerce support agent; FleetFix AI, a RAG technical-support portal; and AutoValue AI, a Pakistan used-car price estimator powered by CatBoost and FastAPI.',
+    links: [portfolioLinks.food, portfolioLinks.velora, portfolioLinks.fleet, portfolioLinks.auto]
   },
   food: {
     patterns: ['food mood', 'foodmood', 'ordering platform', 'frozen food'],
@@ -127,6 +128,11 @@ const agentKnowledge = {
     patterns: ['fleetfix', 'fleet fix', 'manual chatbot', 'technical support', 'document assistant', 'rag project'],
     text: 'FleetFix AI is a RAG technical-support system. It retrieves relevant chunks from approved manuals, returns source-grounded guidance, and creates a technician case when reliable information is unavailable.',
     links: [portfolioLinks.fleet]
+  },
+  autovalue: {
+    patterns: ['autovalue', 'auto value', 'car price prediction', 'car value estimator', 'used-car price', 'used car price', 'vehicle price estimate'],
+    text: 'AutoValue AI is a used-car listing-price estimator for Pakistan. It uses vehicle details and a trained CatBoost model to return an indicative price range in PKR through a validated FastAPI endpoint. The V1 model measured 10.2% MAPE on its held-out evaluation set; actual sale prices can vary.',
+    links: [portfolioLinks.auto]
   },
   services: {
     patterns: ['services', 'service', 'offer', 'offering', 'provide', 'solutions', 'capabilities', 'what do you offer', 'what can you offer', 'what do you provide', 'what can you provide', 'what do you build', 'what can you build', 'what do you do', 'kia offer karte', 'kya offer karte', 'kia provide karte', 'kya provide karte', 'kia banate', 'kya banate', 'help my business', 'hire you', 'automation'],

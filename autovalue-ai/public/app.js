@@ -4,6 +4,9 @@ const errorBox = document.querySelector("#form-error");
 const emptyResult = document.querySelector("#result-empty");
 const resultValue = document.querySelector("#result-value");
 const money = new Intl.NumberFormat("en-PK", { maximumFractionDigits: 0 });
+const apiBase = window.location.pathname.startsWith("/autovalue-ai") || window.location.pathname.startsWith("/api/autovalue")
+  ? "/api/autovalue"
+  : "";
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -21,7 +24,7 @@ form.addEventListener("submit", async (event) => {
   };
 
   try {
-    const response = await fetch("/predict", {
+    const response = await fetch(`${apiBase}/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),

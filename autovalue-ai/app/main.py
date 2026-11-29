@@ -30,4 +30,5 @@ def predict_price(car: CarInput):
 
 
 PUBLIC_DIR = Path(__file__).resolve().parents[1] / "public"
+app.mount("/autovalue-assets", StaticFiles(directory=PUBLIC_DIR), name="site-assets")
 app.mount("/", StaticFiles(directory=PUBLIC_DIR, html=True), name="site")
