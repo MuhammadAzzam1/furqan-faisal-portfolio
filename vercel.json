@@ -7,6 +7,11 @@
       "VERCEL_SUPPORT_LARGE_FUNCTIONS": "1"
     }
   },
+  "functions": {
+    "index.py": {
+      "includeFiles": "autovalue-ai/public/**"
+    }
+  },
   "cleanUrls": true,
   "trailingSlash": false
 }
