@@ -5,8 +5,6 @@ from pathlib import Path
 import os
 
 import joblib
-import pandas as pd
-
 from app.schemas import CURRENT_YEAR, CarInput, PriceEstimate
 
 
@@ -41,7 +39,7 @@ def load_model():
     return joblib.load(model_path)
 
 
-def build_features(car: CarInput) -> pd.DataFrame:
+def build_features(car: CarInput) -> list[list[object]]:
     row = {
         "car_age": CURRENT_YEAR - car.year,
         "mileage_km": car.mileage_km,
@@ -57,7 +55,7 @@ def build_features(car: CarInput) -> pd.DataFrame:
         "model": car.model,
         "engine_unit": "cc",
     }
-    return pd.DataFrame([row], columns=MODEL_FEATURES)
+    return [[row[feature] for feature in MODEL_FEATURES]]
 
 
 def estimate_price(car: CarInput) -> PriceEstimate:
@@ -77,3 +75,4 @@ def estimate_price(car: CarInput) -> PriceEstimate:
             "It is based on the V1 training dataset and is not a guaranteed sale price."
         ),
     )
+
