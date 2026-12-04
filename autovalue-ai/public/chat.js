@@ -1,3 +1,4 @@
+(() => {
 const openButton = document.querySelector("#av-chat-open");
 const closeButton = document.querySelector("#av-chat-close");
 const panel = document.querySelector("#av-chat-panel");
@@ -89,3 +90,4 @@ form.addEventListener("submit", async (event) => {
     input.focus();
   }
 });
+})();
