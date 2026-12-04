@@ -10,7 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/autovalue-assets/styles.css" />
+    <link rel="stylesheet" href="/autovalue-assets/chat.css" />
     <script src="/autovalue-assets/app.js" defer></script>
+    <script src="/autovalue-assets/chat.js" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -68,5 +70,32 @@
       <section class="bottom-note"><span class="note-star">✳</span><p><b>A useful guide, not a final verdict.</b> This indicative estimate is based on historical car listing data. Actual prices can vary with condition, documentation, demand and negotiation.</p></section>
     </main>
     <footer><a class="brand" href="#top"><span class="brand-mark">A</span><span>AutoValue <b>AI</b></span></a><span>Made for more confident car decisions.</span></footer>
+    <section class="av-chat" aria-label="AutoValue AI car assistant">
+      <button class="av-chat-launcher" id="av-chat-open" type="button" aria-expanded="false" aria-controls="av-chat-panel">
+        <span class="av-chat-launcher-icon" aria-hidden="true">✳</span>
+        <span>Ask AutoValue</span>
+      </button>
+      <div class="av-chat-panel" id="av-chat-panel" hidden>
+        <header class="av-chat-header">
+          <div class="av-chat-identity">
+            <span class="av-chat-avatar" aria-hidden="true">A</span>
+            <div><strong>AutoValue AI</strong><small id="av-chat-status">Car assistant · Pakistan</small></div>
+          </div>
+          <button class="av-chat-close" id="av-chat-close" type="button" aria-label="Close chat">×</button>
+        </header>
+        <div class="av-chat-messages" id="av-chat-messages" aria-live="polite">
+          <div class="av-chat-message assistant">Assalam-o-alaikum! Ask me about used cars, buying advice, or share your car details for an estimate.</div>
+        </div>
+        <div class="av-chat-suggestions" id="av-chat-suggestions">
+          <button type="button" data-prompt="What details do you need to estimate my car?">Get an estimate</button>
+          <button type="button" data-prompt="What should I check before buying a used car in Pakistan?">Buying tips</button>
+        </div>
+        <form class="av-chat-form" id="av-chat-form">
+          <input id="av-chat-input" name="message" maxlength="1000" autocomplete="off" placeholder="Ask about a car…" aria-label="Your message" required />
+          <button id="av-chat-send" type="submit" aria-label="Send message">↗</button>
+        </form>
+        <p class="av-chat-privacy">Messages are sent to the AI service to generate replies. Please don’t share private information.</p>
+      </div>
+    </section>
   </body>
 </html>
