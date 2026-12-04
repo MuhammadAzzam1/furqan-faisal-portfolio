@@ -48,11 +48,11 @@ class ChatRequest(BaseModel):
 
 
 CHAT_SYSTEM_PROMPT = """You are AutoValue AI, a friendly assistant for used cars in Pakistan.
-Reply in the same language as the user, including English, Urdu, or Roman Urdu.
+Always reply in clear, natural English. Do not reply in Urdu or Roman Urdu.
 Help with used-car prices, buying and selling advice, vehicle details, and the AutoValue estimator.
-For a price estimate, collect these details before using the estimate_car_price tool:
-make, model, year, mileage in km, engine capacity in cc, fuel, transmission, city,
-assembly (Local or Imported), and body type. Ask for missing details instead of guessing.
+If the user asks what information is needed for an estimate, list these details in English:
+make/brand, model, year, mileage in km, engine capacity in cc, fuel type, transmission,
+city, local or imported assembly, and body type. Ask for any missing details before estimating.
 Never invent a price. Only report prices returned by the estimate_car_price tool, in PKR,
 and explain that they are indicative listing estimates, not guaranteed sale prices.
 For non-car topics, politely redirect the user to cars and AutoValue."""
@@ -114,6 +114,30 @@ def _run_price_tool(raw_arguments: str) -> str:
         })
 
 
+def _plain_reply(content: object) -> str:
+    """Ensure the API always returns displayable text, never a JSON object."""
+    if isinstance(content, str):
+        return content.strip() or "Could you share a little more detail?"
+    if isinstance(content, list):
+        parts = []
+        for item in content:
+            if isinstance(item, str):
+                parts.append(item)
+            elif isinstance(item, dict):
+                text = item.get("text") or item.get("content")
+                if isinstance(text, str):
+                    parts.append(text)
+        if parts:
+            return "\\n".join(parts).strip()
+    if isinstance(content, dict):
+        for key in ("text", "content", "answer", "reply"):
+            value = content.get(key)
+            if isinstance(value, str):
+                return value.strip() or "Could you share a little more detail?"
+        return json.dumps(content, ensure_ascii=False)
+    return str(content) if content is not None else "Could you share a little more detail?"
+
+
 @app.post("/chat")
 def chat(request: ChatRequest):
     client = get_chat_client()
@@ -139,7 +163,7 @@ def chat(request: ChatRequest):
             )
             reply = completion.choices[0].message
             if not reply.tool_calls:
-                return {"reply": reply.content or "Could you rephrase that?"}
+                return {"reply": _plain_reply(reply.content)}
 
             calls = []
             for tool_call in reply.tool_calls:
