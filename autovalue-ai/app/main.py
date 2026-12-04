@@ -128,7 +128,7 @@ def _plain_reply(content: object) -> str:
                 if isinstance(text, str):
                     parts.append(text)
         if parts:
-            return "\\n".join(parts).strip()
+            return "\n".join(parts).strip()
     if isinstance(content, dict):
         for key in ("text", "content", "answer", "reply"):
             value = content.get(key)
