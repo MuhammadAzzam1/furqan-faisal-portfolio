@@ -130,7 +130,7 @@ def chat(request: ChatRequest):
     try:
         for _ in range(3):
             completion = client.chat.completions.create(
-                model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
+                model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
                 messages=messages,
                 tools=PRICE_TOOL,
                 tool_choice="auto",
