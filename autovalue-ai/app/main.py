@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 from functools import lru_cache
 from pathlib import Path
@@ -11,6 +12,8 @@ from pydantic import BaseModel, Field
 from app.price_model import ModelUnavailableError, estimate_price, load_model
 from app.schemas import CarInput, PriceEstimate
 
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="AutoValue AI", version="0.1.0")
 
@@ -165,6 +168,7 @@ def chat(request: ChatRequest):
     except HTTPException:
         raise
     except Exception as error:
+        logger.exception("Groq chat request failed")
         raise HTTPException(status_code=502, detail="The chat service is temporarily unavailable.") from error
 
 
