@@ -52,3 +52,8 @@ Open `http://127.0.0.1:8000` for the estimator or `http://127.0.0.1:8000/docs` f
 V1 measured 10.2% MAPE on its held-out evaluation set. This historical listing-price estimate is a guide, not a guaranteed sale price; condition, documentation, demand and negotiation can change a car's actual value.
 
 The original listing dataset and local agent database are excluded from this repository.
+
+
+## Standalone Vercel deployment
+
+This folder can be deployed independently as the `autovalue-ai` Vercel project with this directory as its root. The project uses `index.py` to serve the estimator and preserve the `/api/autovalue` endpoints. Add `GROQ_API_KEY` to the standalone Vercel project's Production environment to enable the chatbot there.
