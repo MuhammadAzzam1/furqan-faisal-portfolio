@@ -9,10 +9,7 @@
   },
   "functions": {
     "index.py": {
-      "includeFiles": [
-        "models/**",
-        "public/**"
-      ]
+      "includeFiles": "{models/**,public/**}"
     }
   },
   "cleanUrls": true,
